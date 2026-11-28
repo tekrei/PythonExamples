@@ -12,6 +12,7 @@ A modular collection of self-contained **Python 3.12+** example applications man
 PythonExamples/
 ├── pyproject.toml              # Unified project configuration & dependencies (uv)
 ├── README.md
+├── CHANGELOG.md
 ├── LICENSE
 ├── browser/                    # Qt6 WebEngine browser + SQLite3 bookmarks
 │   ├── browser_app.py
@@ -99,6 +100,12 @@ uv run pocket_converter/convert.py path/to/ril_export.html
 * **Cross-Platform Qt6 (`PySide6`) GUI:** Replaced Linux-bound GTK+ 3 / Glade dependencies with **PySide6 (Qt6)** so all GUI examples run natively on **Linux, macOS, and Windows**.
 * **Completed XOX Game:** Finished the previously incomplete GTK prototype as `xox_game/xox_qt.py` with full win/draw logic, scoreboard, and AI opponent.
 * **Security & Python 3.12+ Best Practices:** Parameterized SQLite queries, proper transaction commits, `pathlib.Path` resolution, type annotations, and `ruff` formatting rules.
+
+---
+
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md) for the full version history from 2009 to 2026.
 
 ---
 
