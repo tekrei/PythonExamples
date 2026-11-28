@@ -102,7 +102,7 @@ class RSSReaderWindow(QMainWindow):
         try:
             reader = RSSReader(url)
             self.articles = reader.get_items()
-        except Exception as err:
+        except (OSError, ValueError, RuntimeError) as err:
             QMessageBox.critical(self, "Feed Error", f"Could not load RSS feed:\n{err}")
             return
 
