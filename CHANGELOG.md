@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## [2.1.0] - 2026-11-28
+
+### Added
+- **6 New Educational Modules:**
+  - `todo_api/todo_app.py`: RESTful CRUD API built with **FastAPI**, **Pydantic v2**, and **SQLite3** (with interactive Swagger UI at `/docs`).
+  - `async_downloader/async_fetcher.py`: Concurrent HTTP fetcher demonstrating `asyncio`, `asyncio.Semaphore`, `asyncio.gather()`, and `httpx.AsyncClient`.
+  - `image_resizer/batch_resize.py`: Multi-core parallel batch image resizer and format converter using **Pillow** and `concurrent.futures.ProcessPoolExecutor`.
+  - `log_analyzer/analyze_logs.py`: Zero-dependency Common Log Format parser and statistical reporter (`re`, `collections.Counter`, JSON/CSV export) with `sample_access.log`.
+  - `markdown_notes/notes_app.py`: Split-pane live Markdown editor and previewer built with **PySide6 (Qt6)**.
+  - `unit_testing/test_examples.py`: Automated **`pytest`** test suite demonstrating fixtures, `@pytest.mark.parametrize`, `tmp_path`, and exception testing across repository modules.
+- **Updated Dependencies:** Added `fastapi`, `uvicorn`, `httpx`, and `pytest` to the unified root `pyproject.toml`.
+
+---
+
 ## [2.0.0] - 2026-11-28
 
 ### Added

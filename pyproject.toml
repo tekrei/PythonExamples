@@ -1,7 +1,7 @@
 [project]
 name = "python-examples"
-version = "2.0.0"
-description = "Educational Python 3.12+ example applications covering GUI (PySide6/Qt6 & Tkinter), SQLite, RSS/XML parsing, CLI tools, and OOP."
+version = "2.1.0"
+description = "Educational Python 3.12+ example applications covering GUI (PySide6/Qt6 & Tkinter), FastAPI REST APIs, Async HTTP, SQLite, RSS/XML parsing, Multiprocessing, CLI tools, OOP, and Pytest."
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "GPL-3.0-or-later" }
@@ -10,16 +10,24 @@ authors = [
 ]
 dependencies = [
     "beautifulsoup4>=4.13.0",
+    "fastapi>=0.115.0",
     "feedparser>=6.0.11",
+    "httpx>=0.28.0",
     "pillow>=11.0.0",
     "PySide6>=6.8.0",
+    "uvicorn>=0.32.0",
 ]
 
 [dependency-groups]
 dev = [
+    "pytest>=8.3.0",
     "ruff>=0.8.0",
 ]
 
 [tool.ruff]
 line-length = 100
 target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["unit_testing"]
+pythonpath = ["."]

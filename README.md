@@ -1,8 +1,8 @@
 # PythonExamples
 
-A modular collection of self-contained **Python 3.12+** example applications managed with **[uv](https://docs.astral.sh/uv/)** and a single root `pyproject.toml`. The repository covers desktop GUI development (**PySide6 / Qt6** and **Tkinter**), **SQLite3** persistence, **RSS/XML** parsing, **CLI** utilities, and **Object-Oriented Programming (OOP)**.
+A modular collection of 12 self-contained **Python 3.12+** example applications managed with **[uv](https://docs.astral.sh/uv/)** and a single root `pyproject.toml`. The repository covers desktop GUI development (**PySide6 / Qt6** and **Tkinter**), **FastAPI** REST APIs, **Async** HTTP networking, **SQLite3** persistence, **RSS/XML** parsing, **Multiprocessing**, **CLI** utilities, **OOP**, and **Pytest** unit testing.
 
-> Originally written in 2009 (Python 2), updated to GTK+ 3 in 2016 and WebKit2 in 2019, and modernized in 2026 into a cross-platform Python 3.12+ workspace powered by `uv` and `PySide6`.
+> Originally written in 2009 (Python 2), updated to GTK+ 3 in 2016 and WebKit2 in 2019, and expanded in 2026 into a 12-module Python 3.12+ workspace powered by `uv`.
 
 ---
 
@@ -15,33 +15,17 @@ PythonExamples/
 ├── CHANGELOG.md
 ├── LICENSE
 ├── browser/                    # Qt6 WebEngine browser + SQLite3 bookmarks
-│   ├── browser_app.py
-│   ├── browser_db.py
-│   ├── sites.db
-│   └── README.md
 ├── rss_reader/                 # Qt6 RSS reader (feedparser) + stdlib XML parser
-│   ├── rss_reader_app.py
-│   ├── rss_reader.py
-│   ├── xml_parser_example.py
-│   └── README.md
 ├── pocket_converter/           # Pocket HTML export -> Netscape bookmarks.html CLI
-│   ├── convert.py
-│   └── README.md
 ├── tree_viewer/                # Tkinter ttk.Treeview recursive directory size viewer
-│   ├── tree_viewer.py
-│   └── README.md
 ├── xox_game/                   # Tic-Tac-Toe in PySide6 (Qt6) and Tkinter
-│   ├── xox_qt.py
-│   ├── xox_computer.py
-│   ├── xox_player.py
-│   ├── empty.png / green.png / yellow.png
-│   └── README.md
-└── class_example/              # OOP & file parsing tutorial (Turkish comments)
-    ├── ana_program.py
-    ├── ogrenci.py
-    ├── ogrenci_araclar.py
-    ├── ogrenciler.txt
-    └── README.md
+├── class_example/              # OOP & file parsing tutorial (Turkish comments)
+├── todo_api/                   # FastAPI + Pydantic v2 + SQLite3 CRUD REST API
+├── async_downloader/           # Concurrent URL fetcher (asyncio + Semaphore + httpx)
+├── image_resizer/              # Multi-core batch image resizer (Pillow + ProcessPool)
+├── log_analyzer/               # Regex log parser & JSON/CSV report generator
+├── markdown_notes/             # Split-pane live Markdown editor (PySide6)
+└── unit_testing/               # Automated pytest suite with fixtures & parametrize
 ```
 
 ---
@@ -56,12 +40,18 @@ PythonExamples/
 | [`tree_viewer/`](./tree_viewer) | `tree_viewer/tree_viewer.py` | Interactive directory and recursive folder-size explorer built with **`tkinter.ttk.Treeview`** and `pathlib`. |
 | [`xox_game/`](./xox_game) | `xox_game/xox_qt.py`<br>`xox_game/xox_computer.py`<br>`xox_game/xox_player.py` | Tic-Tac-Toe implementations: a complete **PySide6** edition (*vs Computer* & *2 Players*) and classic **Tkinter** + `Pillow` editions. |
 | [`class_example/`](./class_example) | `class_example/ana_program.py` | Object-Oriented Programming fundamentals in Python: classes, `@property` encapsulation, `__str__`, and tab-delimited file parsing *(Turkish)*. |
+| [`todo_api/`](./todo_api) | `todo_api/todo_app.py` | RESTful CRUD API built with **FastAPI**, **Pydantic v2**, and **SQLite3** with interactive Swagger UI at `/docs`. |
+| [`async_downloader/`](./async_downloader) | `async_downloader/async_fetcher.py` | Concurrent HTTP metadata & latency checker demonstrating `asyncio`, `asyncio.Semaphore`, `asyncio.gather()`, and `httpx`. |
+| [`image_resizer/`](./image_resizer) | `image_resizer/batch_resize.py` | Multi-core parallel batch image resizer and WebP/PNG/JPG converter using **Pillow** and `ProcessPoolExecutor`. |
+| [`log_analyzer/`](./log_analyzer) | `log_analyzer/analyze_logs.py` | Zero-dependency access log parser (`re` + `collections.Counter`) generating terminal, JSON, and CSV statistical reports. |
+| [`markdown_notes/`](./markdown_notes) | `markdown_notes/notes_app.py` | Dual-pane live Markdown editor and previewer built with **PySide6** (`QTextBrowser.setMarkdown`). |
+| [`unit_testing/`](./unit_testing) | `uv run pytest -v` | Automated **`pytest`** suite testing `class_example`, `pocket_converter`, `browser_db`, and `log_analyzer`. |
 
 ---
 
 ## Quick Start with `uv`
 
-This repository uses **[uv](https://docs.astral.sh/uv/getting-started/)** with a single root `pyproject.toml` so all examples share one fast virtual environment (`.venv`).
+This repository uses **[uv](https://docs.astral.sh/uv/getting-started/)** with a single root `pyproject.toml` so all 12 modules share one fast virtual environment (`.venv`).
 
 ### 1. Sync the Environment (Recommended)
 
@@ -69,37 +59,36 @@ This repository uses **[uv](https://docs.astral.sh/uv/getting-started/)** with a
 uv sync
 ```
 
-Then run any example from the repository root:
+Then run any example or test suite from the repository root:
 
 ```bash
+# Desktop GUI Applications (PySide6 & Tkinter)
 uv run browser/browser_app.py
 uv run rss_reader/rss_reader_app.py
-uv run rss_reader/xml_parser_example.py
+uv run markdown_notes/notes_app.py
 uv run xox_game/xox_qt.py
 uv run xox_game/xox_computer.py
 uv run xox_game/xox_player.py
 uv run tree_viewer/tree_viewer.py
+
+# Web API & Async Networking
+uv run todo_api/todo_app.py
+uv run async_downloader/async_fetcher.py
+
+# CLI, Data Processing & OOP
+uv run rss_reader/xml_parser_example.py
 uv run class_example/ana_program.py
+uv run log_analyzer/analyze_logs.py
+uv run image_resizer/batch_resize.py xox_game -o /tmp/resized -w 96 -f webp
 uv run pocket_converter/convert.py path/to/ril_export.html -o bookmarks.html
+
+# Automated Unit Tests
+uv run pytest -v
 ```
 
 ### 2. Run Directly Without `uv sync` (PEP 723 Inline Metadata)
 
-Every executable script includes `# /// script` metadata headers, meaning you can also run any script directly from anywhere—even without pre-creating a `.venv`—and `uv` will resolve its dependencies automatically:
-
-```bash
-uv run pocket_converter/convert.py path/to/ril_export.html
-```
-
----
-
-## Key Improvements (2026 Modernization)
-
-* **Organized Subdirectories + Single Root `pyproject.toml`:** Keeps each example's code, assets (`sites.db`, PNG icons, sample data), and documentation cleanly separated while sharing a single `uv` environment.
-* **PEP 723 Script Headers:** Every runnable `.py` file can be invoked directly via `uv run` both from the root directory and from inside its own subdirectory.
-* **Cross-Platform Qt6 (`PySide6`) GUI:** Replaced Linux-bound GTK+ 3 / Glade dependencies with **PySide6 (Qt6)** so all GUI examples run natively on **Linux, macOS, and Windows**.
-* **Completed XOX Game:** Finished the previously incomplete GTK prototype as `xox_game/xox_qt.py` with full win/draw logic, scoreboard, and AI opponent.
-* **Security & Python 3.12+ Best Practices:** Parameterized SQLite queries, proper transaction commits, `pathlib.Path` resolution, type annotations, and `ruff` formatting rules.
+Every executable `.py` script includes `# /// script` metadata headers, allowing direct execution with `uv run` even without pre-syncing `.venv`.
 
 ---
 
