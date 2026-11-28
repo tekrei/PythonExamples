@@ -16,6 +16,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - `log_analyzer/analyze_logs.py`: Zero-dependency Common Log Format parser and statistical reporter (`re`, `collections.Counter`, JSON/CSV export) with `sample_access.log`.
   - `markdown_notes/notes_app.py`: Split-pane live Markdown editor and previewer built with **PySide6 (Qt6)**.
   - `unit_testing/test_examples.py`: Automated **`pytest`** test suite demonstrating fixtures, `@pytest.mark.parametrize`, `tmp_path`, and exception testing across repository modules.
+- **Security & CI Automation:**
+  - Added `.github/dependabot.yml` for weekly automated `uv` and `github-actions` dependency updates.
+  - Added `.github/workflows/security.yml` running **GitHub CodeQL** (`security-extended`), **`pip-audit`**, **`bandit`**, **`ruff`**, and **`pytest`**.
 - **Updated Dependencies:** Added `fastapi`, `uvicorn`, `httpx`, and `pytest` to the unified root `pyproject.toml`.
 
 ---

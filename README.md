@@ -10,6 +10,9 @@ A modular collection of 12 self-contained **Python 3.12+** example applications 
 
 ```text
 PythonExamples/
+├── .github/
+│   ├── dependabot.yml          # Automated weekly uv & GitHub Actions updates
+│   └── workflows/security.yml  # CodeQL, pip-audit, Bandit, Ruff & Pytest CI
 ├── pyproject.toml              # Unified project configuration & dependencies (uv)
 ├── README.md
 ├── CHANGELOG.md
@@ -89,6 +92,13 @@ uv run pytest -v
 ### 2. Run Directly Without `uv sync` (PEP 723 Inline Metadata)
 
 Every executable `.py` script includes `# /// script` metadata headers, allowing direct execution with `uv run` even without pre-syncing `.venv`.
+
+---
+
+## CI & Security Automation
+
+- **Dependabot (`.github/dependabot.yml`):** Weekly automated dependency update PRs for both the `uv` (`pyproject.toml`) ecosystem and `github-actions`.
+- **Security & Quality Workflow (`.github/workflows/security.yml`):** Runs **GitHub CodeQL** (`security-extended`), **`pip-audit`** (CVE vulnerability checks), **`bandit`** (Python SAST), **`ruff`**, and **`pytest`** on every push, pull request, and weekly schedule.
 
 ---
 
