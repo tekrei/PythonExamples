@@ -7,8 +7,8 @@
 # ///
 """Split-pane live Markdown editor and previewer built with PySide6 (Qt6)."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 from PySide6.QtCore import Qt
 from PySide6.QtGui import QAction, QFont, QKeySequence

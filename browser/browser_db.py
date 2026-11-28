@@ -1,8 +1,8 @@
 """SQLite3 database utility for managing bookmarked websites and categories."""
 
+import sqlite3
 from dataclasses import dataclass
 from pathlib import Path
-import sqlite3
 
 
 @dataclass

@@ -7,13 +7,14 @@
 # ///
 """Modern desktop web browser example built with PySide6 (Qt6 WebEngine) and SQLite3."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
+from browser_db import BrowserDatabase, Site
 from PySide6.QtCore import Qt, QUrl
 from PySide6.QtGui import QCloseEvent
 from PySide6.QtWebEngineWidgets import QWebEngineView
@@ -35,8 +36,6 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
     QWidget,
 )
-
-from browser_db import BrowserDatabase, Site
 
 
 class AddSiteDialog(QDialog):

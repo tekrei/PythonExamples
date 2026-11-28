@@ -6,12 +6,12 @@
 """Web server access log parser & JSON/CSV report generator using regex and collections.Counter."""
 
 import argparse
-from collections import Counter
 import csv
-from dataclasses import asdict, dataclass
 import json
-from pathlib import Path
 import re
+from collections import Counter
+from dataclasses import asdict, dataclass
+from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent
 

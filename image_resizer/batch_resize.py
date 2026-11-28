@@ -10,6 +10,7 @@
 import argparse
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
+
 from PIL import Image
 
 SUPPORTED_EXTENSIONS = {".png", ".jpg", ".jpeg", ".bmp", ".webp"}

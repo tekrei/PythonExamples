@@ -5,8 +5,8 @@
 # ///
 """Modern Tkinter (ttk.Treeview) tabanlı dizin ve özyinelemeli boyut görüntüleyici."""
 
-from pathlib import Path
 import tkinter as tk
+from pathlib import Path
 from tkinter import filedialog, ttk
 
 

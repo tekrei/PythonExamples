@@ -5,8 +5,8 @@
 # ///
 """Ogrenci ve OgrenciAraclar sınıflarının örnek kullanımını gösteren ana program."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent
 if str(APP_DIR) not in sys.path:

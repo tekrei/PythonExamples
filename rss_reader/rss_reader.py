@@ -1,6 +1,7 @@
 """RSS feed fetching and parsing models using feedparser."""
 
 from dataclasses import dataclass
+
 import feedparser
 
 

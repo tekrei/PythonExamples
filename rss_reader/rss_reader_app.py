@@ -8,8 +8,8 @@
 # ///
 """Modern desktop RSS reader example built with PySide6 (Qt6) and feedparser."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent
 if str(APP_DIR) not in sys.path:

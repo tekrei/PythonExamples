@@ -8,8 +8,8 @@
 """Concurrent URL health & metadata fetcher demonstrating asyncio, Semaphore, and httpx."""
 
 import asyncio
-from dataclasses import dataclass
 import time
+from dataclasses import dataclass
 
 import httpx
 

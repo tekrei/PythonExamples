@@ -1,21 +1,32 @@
 #!/usr/bin/env -S uv run --script
 # /// script
 # requires-python = ">=3.12"
-# dependencies = []
+# dependencies = [
+#     "defusedxml>=0.7.1",
+# ]
 # ///
-"""Standalone example of fetching and parsing XML using Python's standard library."""
+"""Standalone example of fetching and parsing XML safely using defusedxml and scheme checks."""
 
+from urllib.parse import urlparse
 from urllib.request import urlopen
-import xml.etree.ElementTree as ET
+
+from defusedxml import ElementTree as DefusedET
 
 XML_URL = "https://www.w3schools.com/xml/cd_catalog.xml"
 
 
-def main() -> None:
-    with urlopen(XML_URL, timeout=10) as response:
-        contents = response.read().decode("utf-8")
+def fetch_xml(url: str, timeout: float = 10.0) -> str:
+    parsed = urlparse(url)
+    if parsed.scheme not in {"http", "https"}:
+        raise ValueError(f"Unsupported URL scheme: {parsed.scheme!r}")
 
-    root = ET.fromstring(contents)
+    with urlopen(url, timeout=timeout) as response:  # nosec B310 - scheme is strictly validated to http/https
+        return response.read().decode("utf-8")
+
+
+def main() -> None:
+    contents = fetch_xml(XML_URL, timeout=10)
+    root = DefusedET.fromstring(contents)
     print(f"root: {root.tag} {root.attrib}")
     print("-" * 45)
 

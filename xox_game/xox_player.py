@@ -9,6 +9,7 @@
 
 from pathlib import Path
 from tkinter import BOTTOM, Button, IntVar, Label, Menu, Radiobutton, Tk, Toplevel, messagebox
+
 from PIL import ImageTk
 
 APP_DIR = Path(__file__).resolve().parent

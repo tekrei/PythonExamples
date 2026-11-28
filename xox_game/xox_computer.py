@@ -9,6 +9,7 @@
 
 from pathlib import Path
 from tkinter import Button, Menu, Tk, messagebox
+
 from PIL import ImageTk
 
 APP_DIR = Path(__file__).resolve().parent
@@ -70,9 +71,7 @@ class XOXComputerGame:
                 return True
         if board[0][0] + board[1][1] + board[2][2] == target_sum:
             return True
-        if board[0][2] + board[1][1] + board[2][0] == target_sum:
-            return True
-        return False
+        return board[0][2] + board[1][1] + board[2][0] == target_sum
 
     def is_board_full(self) -> bool:
         return all(cell != EMPTY for row in self.board for cell in row)

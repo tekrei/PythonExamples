@@ -8,14 +8,14 @@
 # ///
 """RESTful Todo API built with FastAPI, Pydantic v2, and SQLite3."""
 
+import sqlite3
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
-import sqlite3
-from typing import AsyncIterator
 
+import uvicorn
 from fastapi import FastAPI, HTTPException, status
 from pydantic import BaseModel, Field
-import uvicorn
 
 APP_DIR = Path(__file__).resolve().parent
 DB_PATH = APP_DIR / "todos.db"
