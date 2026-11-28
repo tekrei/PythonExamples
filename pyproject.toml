@@ -1,0 +1,25 @@
+[project]
+name = "python-examples"
+version = "2.0.0"
+description = "Educational Python 3.12+ example applications covering GUI (PySide6/Qt6 & Tkinter), SQLite, RSS/XML parsing, CLI tools, and OOP."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "GPL-3.0-or-later" }
+authors = [
+    { name = "T. E. Kalayci" },
+]
+dependencies = [
+    "beautifulsoup4>=4.13.0",
+    "feedparser>=6.0.11",
+    "pillow>=11.0.0",
+    "PySide6>=6.8.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
