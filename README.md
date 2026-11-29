@@ -1,6 +1,14 @@
-# PythonExamples
+# modern-python-examples
 
-A modular collection of 12 self-contained **Python 3.12+** example applications managed with **[uv](https://docs.astral.sh/uv/)** and a single root `pyproject.toml`. The repository covers desktop GUI development (**PySide6 / Qt6** and **Tkinter**), **FastAPI** REST APIs, **Async** HTTP networking, **SQLite3** persistence, **RSS/XML** parsing, **Multiprocessing**, **CLI** utilities, **OOP**, and **Pytest** unit testing.
+**Modern Python Examples** — A modular collection of 12 self-contained **Python 3.12+** example applications managed with **[uv](https://docs.astral.sh/uv/)** and a single root `pyproject.toml`.
+
+[![Security & Quality](https://github.com/tekrei/modern-python-examples/actions/workflows/security.yml/badge.svg)](https://github.com/tekrei/modern-python-examples/actions/workflows/security.yml)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12+-blue.svg)](https://www.python.org/downloads/)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
+
+The repository covers desktop GUI development (**PySide6 / Qt6** and **Tkinter**), **FastAPI** REST APIs, **Async** HTTP networking, **SQLite3** persistence, **RSS/XML** parsing, **Multiprocessing**, **CLI** utilities, **OOP**, and **Pytest** unit testing.
 
 > Originally written in 2009 (Python 2), updated to GTK+ 3 in 2016 and WebKit2 in 2019, and expanded in 2026 into a 12-module Python 3.12+ workspace powered by `uv`.
 
@@ -9,7 +17,7 @@ A modular collection of 12 self-contained **Python 3.12+** example applications 
 ## Repository Structure
 
 ```text
-PythonExamples/
+modern-python-examples/
 ├── .github/
 │   ├── dependabot.yml          # Automated weekly uv & GitHub Actions updates
 │   └── workflows/security.yml  # CodeQL, pip-audit, Bandit, Ruff & Pytest CI
@@ -56,9 +64,11 @@ PythonExamples/
 
 This repository uses **[uv](https://docs.astral.sh/uv/getting-started/)** with a single root `pyproject.toml` so all 12 modules share one fast virtual environment (`.venv`).
 
-### 1. Sync the Environment (Recommended)
+### 1. Clone & Sync the Environment (Recommended)
 
 ```bash
+git clone https://github.com/tekrei/modern-python-examples.git
+cd modern-python-examples
 uv sync
 ```
 
